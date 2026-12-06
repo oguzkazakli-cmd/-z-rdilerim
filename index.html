@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Söylemem Gereken Bir Şey Var...</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        .card {
+            background: white;
+            max-width: 480px;
+            width: 100%;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+        }
+        h1 {
+            font-size: 1.6rem;
+            color: #e63946;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .question {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #222;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 60px;
+        }
+        button {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #yesBtn {
+            background-color: #2a9d8f;
+            color: white;
+            box-shadow: 0 4px 15px rgba(42, 157, 143, 0.3);
+        }
+        #noBtn {
+            background-color: #e5e5e5;
+            color: #555;
+        }
+        .hidden {
+            display: none;
+        }
+        .success-msg {
+            font-size: 1.2rem;
+            color: #2a9d8f;
+            font-weight: 600;
+            animation: fadeIn 0.6s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="apologySection">
+            <h1>Özür Dilerim... ❤️</h1>
+            <p>
+                Seni kırdığım ve üzdüğüm için gerçekten çok pişmanım. Bazen kelimeleri doğru seçemiyorum ama senin kalbin benim için her şeyden daha değerli. Hatamın farkındayım ve bunu telafi etmek istiyorum.
+            </p>
+            <div class="question">Beni affettin mi?</div>
+            <div class="buttons">
+                <button id="yesBtn">Evet</button>
+                <button id="noBtn">Hayır</button>
+            </div>
+        </div>
+
+        <div id="successSection" class="hidden">
+            <h1>İyi Ki Varsın! 🥰</h1>
+            <p class="success-msg">
+                Beni affettiğin için çok mutluyum. kurban olduğummmm 
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const apologySection = document.getElementById('apologySection');
+        const successSection = document.getElementById('successSection');
+
+        let yesScale = 1;
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(20, x) + 'px';
+            noBtn.style.top = Math.max(20, y) + 'px';
+
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        noBtn.addEventListener('click', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            apologySection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+            
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+        });
+    </script>
+
+</body>
+</html>
